@@ -195,6 +195,32 @@ function StatCard({ item }) {
   );
 }
 
+function FlipCard({ title, colorClass, items }) {
+  const [flipped, setFlipped] = React.useState(false);
+
+  return (
+    <div
+      className={`flip-card ${colorClass}`}
+      onClick={() => setFlipped(!flipped)}
+    >
+      <div className={`flip-card-inner ${flipped ? "flipped" : ""}`}>
+        <div className="flip-card-front">
+          <h3>{title}</h3>
+          <p>Cliquer pour afficher les informations</p>
+        </div>
+
+        <div className="flip-card-back">
+          <h3>{title}</h3>
+          <ul>
+            {items.map((item, index) => (
+              <li key={index}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
 export default function App() {
   const [selectedNode, setSelectedNode] = useState(ecosystemNodes[0]);
   const [selectedCategory, setSelectedCategory] = useState("Toutes");
@@ -302,67 +328,61 @@ export default function App() {
           </div>
         </section>
 
-        <section id="ecosysteme" className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-          <SectionTitle
-            eyebrow="Section 1"
-            title="Infographie interactive de l'écosystème olympique"
-            description="Les consignes demandent de transformer l'infographie en composants visuels interactifs avec hover, clics et navigation entre sous-thèmes."
-          />
+<section id="ecosysteme">
+  <h2 style={{ textAlign: "center" }}>JO Paris 2024 – Écosystème</h2>
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {ecosystemNodes.map((node) => {
-                const Icon = node.icon;
-                const isActive = selectedNode.title === node.title;
-                return (
-                  <button
-                    key={node.title}
-                    onClick={() => setSelectedNode(node)}
-                    className={`rounded-3xl border p-6 text-left transition ${
-                      isActive
-                        ? "border-slate-900 bg-slate-900 text-white shadow-xl"
-                        : "border-slate-200 bg-white hover:-translate-y-1 hover:shadow-lg"
-                    }`}
-                  >
-                    <div className={`mb-5 inline-flex rounded-2xl bg-gradient-to-br p-3 ${node.color}`}>
-                      <Icon className="h-6 w-6 text-white" />
-                    </div>
-                    <h3 className="text-lg font-bold">{node.title}</h3>
-                    <p className={`mt-3 text-sm leading-6 ${isActive ? "text-slate-200" : "text-slate-600"}`}>
-                      {node.description}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
+  <div className="ecosystem">
+    <FlipCard
+      title="1. Gouvernance"
+      colorClass="blue"
+      items={[
+        "CIO : supervision internationale, financement global, définition des règles olympiques",
+        "CNOSF : soutien aux athlètes français, organisation des sélections nationales",
+        "COJO Paris 2024 : coordination des sites et infrastructures, gestion opérationnelle",
+        "Solideo : construction et livraison des infrastructures, suivi des chantiers",
+        "Partenaires locaux : collectivités territoriales et sponsors officiels",
+      ]}
+    />
 
-            <div className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm">
-              <div className="flex items-center gap-3">
-                <div className={`rounded-2xl bg-gradient-to-br p-3 ${selectedNode.color}`}>
-                  <selectedNode.icon className="h-6 w-6 text-white" />
-                </div>
-                <div>
-                  <p className="text-sm text-slate-500">Focus</p>
-                  <h3 className="text-2xl font-bold">{selectedNode.title}</h3>
-                </div>
-              </div>
-              <p className="mt-6 text-base leading-7 text-slate-600">{selectedNode.description}</p>
-              <div className="mt-8 grid gap-3">
-                {selectedNode.details.map((detail) => (
-                  <div key={detail} className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-medium text-slate-700">
-                    {detail}
-                  </div>
-                ))}
-              </div>
-              <div className="mt-8 rounded-3xl bg-gradient-to-br from-blue-50 to-red-50 p-6">
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-500">Logique d'ensemble</p>
-                <p className="mt-3 text-base leading-7 text-slate-700">
-                  L'écosystème fonctionne comme un réseau d'acteurs interdépendants : le CIO fixe le cadre, les villes accueillent, les sponsors financent, les médias amplifient et les athlètes donnent du sens au projet olympique.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+    <FlipCard
+      title="2. Sites olympiques"
+      colorClass="green"
+      items={[
+        "Paris intra-muros : Stade de France, Centre Aquatique, Roland-Garros, etc.",
+        "Seine-Saint-Denis : Village Olympique, arénas, stades et complexes sportifs",
+        "Cartographie synthétique par discipline sportive",
+      ]}
+    />
+
+    <div className="center">
+      <h2>JO Paris 2024</h2>
+      <p>Écosystème</p>
+    </div>
+
+    <FlipCard
+      title="3. Budget et financement"
+      colorClass="orange"
+      items={[
+        "Coût global : 11 milliards €",
+        "Répartition : infrastructures (50 %)",
+        "Sécurité et logistique : 20 %",
+        "Organisation et marketing : 15 %",
+        "Sources : État français, sponsors privés, CIO, billetterie",
+      ]}
+    />
+
+    <FlipCard
+      title="4. Héritage durable"
+      colorClass="yellow"
+      items={[
+        "Logements : Village Olympique transformé en résidences pour habitants",
+        "Transports : modernisation du métro, tramway, nouvelles lignes et stations",
+        "Équipements sportifs : nouvelles arénas, piscines et terrains accessibles",
+        "Initiatives écologiques : énergie verte, matériaux recyclés, mobilité durable",
+      ]}
+    />
+  </div>
+</section>
 
         <section id="athlete" className="border-y border-slate-200 bg-white">
           <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
